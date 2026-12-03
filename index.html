@@ -1,74 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>觀光產業看盤日報 2026/12/02</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>觀光產業看盤日報 20261203</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap');
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #f2ede4; color: #2b2b2b; font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; padding: 32px 24px; }
-  .wrap { max-width: 1100px; margin: 0 auto; }
-  header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #2b3a52; padding-bottom: 14px; margin-bottom: 22px; }
-  header h1 { font-size: 22px; letter-spacing: 1px; color: #2b3a52; }
-  header .date { font-size: 14px; color: #5a5a52; font-weight: 600; }
-  .kpi-row { display: flex; gap: 14px; margin-bottom: 26px; flex-wrap: wrap; }
-  .kpi-card { flex: 1; min-width: 200px; background: #faf8f3; border: 1px solid #ddd8cc; padding: 14px 16px; }
-  .kpi-card .label { font-size: 12px; color: #7a7568; margin-bottom: 6px; }
-  .kpi-card .value { font-family: "JetBrains Mono", monospace; font-size: 20px; font-weight: 700; }
-  .kpi-card .sub { font-family: "JetBrains Mono", monospace; font-size: 13px; margin-top: 2px; }
-  .highlights { background: #faf8f3; border: 1px solid #ddd8cc; padding: 16px 20px; margin-bottom: 30px; }
-  .highlights h2 { font-size: 14px; color: #2b3a52; margin-bottom: 10px; letter-spacing: 1px; }
-  .highlights ul { list-style: none; }
-  .highlights li { font-size: 14px; line-height: 1.9; padding-left: 18px; position: relative; }
-  .highlights li::before { content: "■"; color: #c0392b; position: absolute; left: 0; font-size: 10px; top: 6px; }
-  .highlights b { color: #c0392b; font-family: "JetBrains Mono", monospace; }
-  .highlights em { color: #1a6b3c; font-style: normal; font-family: "JetBrains Mono", monospace; }
-  .group { margin-bottom: 26px; }
-  .group-head { background: #2b3a52; color: #fff; padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 700; letter-spacing: 1px; }
-  .group-head .badge { background: rgba(255,255,255,0.15); padding: 2px 10px; border-radius: 10px; font-size: 12px; font-weight: 400; }
-  table { width: 100%; border-collapse: collapse; background: #fff; }
-  thead th { background: #e8e4da; font-size: 12px; color: #4a4636; padding: 8px 6px; border-bottom: 1px solid #ddd8cc; font-weight: 600; text-align: center; }
-  tbody td { font-size: 13px; padding: 7px 6px; text-align: center; border-bottom: 1px solid #ddd8cc; }
-  td.name { text-align: left; padding-left: 12px; font-weight: 600; }
-  td.num { font-family: "JetBrains Mono", monospace; }
-  .bx { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; color: #fff; }
-  .bl { background: #2f5fa8; } .bo { background: #1a6b3c; } .be { background: #c07a1e; }
-  .up { color: #c0392b; font-weight: 700; } .dn { color: #1a6b3c; font-weight: 700; } .fl { color: #8b6914; font-weight: 700; } .na { color: #999; }
-  footer { text-align: center; font-size: 11px; color: #999; margin-top: 20px; padding-top: 12px; border-top: 1px solid #ddd8cc; }
-
-  .tscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .toggle { display: none; }
-  .hint { display: none; font-size: 11px; color: #7a7568; text-align: right; padding: 4px 4px 0; }
-  .kpi-card { flex: 1 1 200px; }
-  @media (max-width: 720px) {
-    body { padding: 14px 10px; }
-    header { flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 14px; }
-    header h1 { font-size: 19px; }
-    .kpi-row { gap: 8px; margin-bottom: 16px; }
-    .kpi-card { flex: 1 1 calc(50% - 4px); min-width: 0; padding: 10px 12px; }
-    .kpi-card .value { font-size: 17px; }
-    .kpi-card .sub { font-size: 12px; }
-    .highlights { padding: 12px 14px; margin-bottom: 20px; }
-    .highlights li { font-size: 13px; line-height: 1.7; }
-    .group { margin-bottom: 18px; }
-    .group-head { font-size: 14px; padding: 7px 12px; }
-    .hint { display: block; }
-    table { min-width: 0; width: 100%; }
-    body:not(.full) thead th:nth-child(3), body:not(.full) tbody td:nth-child(3),
-    body:not(.full) thead th:nth-child(5), body:not(.full) tbody td:nth-child(5),
-    body:not(.full) thead th:nth-child(6), body:not(.full) tbody td:nth-child(6),
-    body:not(.full) thead th:nth-child(7), body:not(.full) tbody td:nth-child(7),
-    body:not(.full) thead th:nth-child(13), body:not(.full) tbody td:nth-child(13) { display: none; }
-    body.full table { min-width: 780px; width: auto; }
-    .toggle { display: block; width: 100%; margin: 0 0 16px; padding: 9px; border: 1px solid #2b3a52; background: #faf8f3; color: #2b3a52; font-size: 13px; font-weight: 600; border-radius: 4px; }
-    thead th, tbody td { font-size: 12px; padding: 7px 5px; white-space: nowrap; }
-    thead th:nth-child(1), tbody td:nth-child(1) { position: sticky; left: 0; z-index: 2; min-width: 46px; background: #fff; }
-    thead th:nth-child(2), tbody td:nth-child(2) { position: sticky; left: 46px; z-index: 2; min-width: 72px; background: #fff; box-shadow: 2px 0 3px rgba(0,0,0,.08); }
-    thead th:nth-child(1), thead th:nth-child(2) { background: #e8e4da; }
-    td.name { padding-left: 6px; }
-  }
-  @media print { .hint, .toggle { display: none !important; } }
+*{box-sizing:border-box}
+body{margin:0;background:#f2ede4;color:#2b2b2b;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:14px;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 24px 40px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+h1{margin:0;font-size:24px;font-weight:700;color:#2b3a52;text-align:left}
+.date{margin-left:auto;text-align:right;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:14px;color:#555}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:#faf8f3;border:1px solid #ddd8cc;padding:12px 14px;min-width:0}
+.k{font-size:12px;color:#666}
+.v{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:22px;font-weight:600;margin:3px 0 1px;white-space:nowrap}
+.s{font-family:"JetBrains Mono","Noto Sans TC",ui-monospace,Consolas,monospace;font-size:12px;color:#666}
+.hl{background:#faf8f3;border:1px solid #ddd8cc;padding:12px 16px;margin-bottom:20px}
+.hl h2{margin:0 0 6px;font-size:12px;letter-spacing:.08em;color:#2b3a52;font-weight:700}
+.hl ul{margin:0;padding:0;list-style:none}
+.hl li{position:relative;padding:2px 0 2px 18px}
+.hl li::before{content:"■";position:absolute;left:0;top:4px;color:#c0392b;font-size:10px}
+.hl b{color:#c0392b;font-weight:700}
+.hl em{color:#1a6b3c;font-style:normal;font-weight:700}
+section{margin-bottom:16px}
+.gh{display:flex;justify-content:space-between;align-items:center;background:#2b3a52;color:#fff;padding:7px 12px;font-weight:700}
+.badge{background:rgba(255,255,255,.16);font-size:12px;font-weight:500;padding:1px 9px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;min-width:900px;border-collapse:collapse;background:#faf8f3}
+th{background:#e8e4da;color:#444;font-size:12px;font-weight:500;text-align:right;padding:5px 8px;border:1px solid #ddd8cc;white-space:nowrap}
+th.l{text-align:left}
+td{padding:5px 8px;border:1px solid #ddd8cc;white-space:nowrap}
+td.c,td.n{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:13px}
+td.n{text-align:right}
+td.nm{font-weight:500}
+.up{color:#c0392b}.dn{color:#1a6b3c}.fl{color:#8b6914}
+td.na{color:#999}
+.bx{display:inline-block;font-size:11px;padding:0 6px;border:1px solid}
+.bl{color:#1f5fa8;background:#e6eef7;border-color:#b9cfe7}
+.bo{color:#1a6b3c;background:#e5f1e9;border-color:#b5d6c1}
+.be{color:#b5610d;background:#f9ecdc;border-color:#ecc99d}
+footer{margin-top:20px;padding-top:10px;border-top:1px solid #ddd8cc;text-align:center;font-size:11px;color:#999}
+@media (max-width:760px){.wrap{padding:20px 16px 32px}.kpis{grid-template-columns:repeat(2,1fr)}.v{font-size:18px}h1{font-size:21px}}
 
   .site-nav { max-width: 1100px; margin: 0 auto 18px; display: flex; gap: 16px; font-size: 13px; }
   .site-nav a { color: #2b3a52; text-decoration: none; font-weight: 700; padding: 6px 14px; background: #faf8f3; border: 1px solid #ddd8cc; }
@@ -80,113 +55,51 @@
 <div class="wrap">
 <nav class="site-nav"><a href="index.html" class="active">最新報表</a><a href="history.html">歷史報表</a></nav>
 
-
-  <header>
-    <h1>觀光產業看盤日報</h1>
-    <div class="date">2026年12月2日（星期三）</div>
-  </header>
-
-  <div class="kpi-row">
-    <div class="kpi-card"><div class="label">觀光餐旅類指數</div><div class="value">93.60</div><div class="sub dn">▼ -0.61%</div></div>
-    <div class="kpi-card"><div class="label">發行量加權股價指數（大盤）</div><div class="value">41,252.01</div><div class="sub dn">▼ -0.69%</div></div>
-    <div class="kpi-card"><div class="label">上漲家數 / 下跌家數</div><div class="value" style="font-size:18px;"><span class="up">207</span> / <span class="dn">819</span></div><div class="sub" style="color:#7a7568;">含漲停 15 檔 / 跌停 0 檔</div></div>
-    <div class="kpi-card"><div class="label">總成交金額</div><div class="value">約 0.92 兆</div><div class="sub" style="color:#7a7568;">924,602,044,681 元</div></div>
-  </div>
-
-  <div class="highlights">
-    <h2>TODAY'S HIGHLIGHTS</h2>
-    <ul>
-      <li>漲幅最大：<b>饗賓(7883) +1.63%</b>，收 270.50 元（漢來美食 +0.30% 次之）。</li>
-      <li>成交量最大：<b>華航(2610)</b> 成交量 46,931 張，居 28 檔之冠（長榮航 33,315 張次之）。</li>
-      <li>跌幅最大：<em>虎航(6757) -2.79%</em>，為今日跌幅最深個股（長榮航 -2.19%、五福 -2.10% 次之）。</li>
-      <li>本益比最低：<b>寒舍(2739) PE 7.77 倍</b>，估值相對偏低。</li>
-      <li>觀光指數 vs 大盤：觀光餐旅類指數 <em>-0.61%</em>，大盤 <em>-0.69%</em>，兩者同步收跌、跌幅相近，觀光指數略為抗跌。</li>
-      <li>28 檔個股 <b>2</b> 檔上漲、3 檔持平、<em>23</em> 檔下跌。</li>
-    </ul>
-  </div>
-
-  <button class="toggle" id="tg" type="button">顯示完整欄位（最高／最低／昨收／市場／股本）</button>
-  <div class="group">
-    <div class="group-head"><span>旅行社</span><span class="badge">7 檔</span></div>
-    <div class="hint">← 可左右滑動 →</div>
-    <div class="tscroll"><table>
-      <thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>成交張</th><th>最高</th><th>最低</th><th>昨收</th><th>收盤</th><th>漲跌</th><th>漲幅%</th><th>PE</th><th>市值億</th><th>股本億</th></tr></thead>
-      <tbody>
-        <tr><td class="num">2731</td><td class="name">雄獅</td><td><span class="bx bl">上市</span></td><td class="num">163</td><td class="num">131.50</td><td class="num">128.00</td><td class="num">130.50</td><td class="num">129.00</td><td class="num dn">-1.50</td><td class="num dn">-1.15%</td><td class="num">8.99</td><td class="num">120.33</td><td class="num">9.33</td></tr>
-        <tr><td class="num">2745</td><td class="name">五福</td><td><span class="bx bo">上櫃</span></td><td class="num">56</td><td class="num">76.50</td><td class="num">74.30</td><td class="num">76.30</td><td class="num">74.70</td><td class="num dn">-1.60</td><td class="num dn">-2.10%</td><td class="num">8.01</td><td class="num">25.25</td><td class="num">3.38</td></tr>
-        <tr><td class="num">6961</td><td class="name">旅天下</td><td><span class="bx bo">上櫃</span></td><td class="num">2</td><td class="num">40.00</td><td class="num">39.55</td><td class="num">40.20</td><td class="num">39.55</td><td class="num dn">-0.65</td><td class="num dn">-1.62%</td><td class="num">15.76</td><td class="num">10.61</td><td class="num">2.68</td></tr>
-        <tr><td class="num">2743</td><td class="name">山富</td><td><span class="bx bo">上櫃</span></td><td class="num">19</td><td class="num">39.85</td><td class="num">39.10</td><td class="num">39.75</td><td class="num">39.10</td><td class="num dn">-0.65</td><td class="num dn">-1.64%</td><td class="num">12.46</td><td class="num">18.30</td><td class="num">4.68</td></tr>
-        <tr><td class="num">5706</td><td class="name">鳳凰</td><td><span class="bx bl">上市</span></td><td class="num">104</td><td class="num">39.00</td><td class="num">38.30</td><td class="num">38.75</td><td class="num">38.50</td><td class="num dn">-0.25</td><td class="num dn">-0.65%</td><td class="num">10.44</td><td class="num">32.25</td><td class="num">8.38</td></tr>
-        <tr><td class="num">2719</td><td class="name">燦星旅</td><td><span class="bx bo">上櫃</span></td><td class="num">4</td><td class="num">17.85</td><td class="num">17.00</td><td class="num">17.50</td><td class="num">17.30</td><td class="num dn">-0.20</td><td class="num dn">-1.14%</td><td class="num">16.36</td><td class="num">12.02</td><td class="num">6.95</td></tr>
-        <tr><td class="num">2734</td><td class="name">易飛網</td><td><span class="bx bo">上櫃</span></td><td class="num">59</td><td class="num">13.45</td><td class="num">13.15</td><td class="num">13.50</td><td class="num">13.45</td><td class="num dn">-0.05</td><td class="num dn">-0.37%</td><td class="num na">—</td><td class="num">7.70</td><td class="num">5.73</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-
-  <div class="group">
-    <div class="group-head"><span>飯店業</span><span class="badge">6 檔</span></div>
-    <div class="hint">← 可左右滑動 →</div>
-    <div class="tscroll"><table>
-      <thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>成交張</th><th>最高</th><th>最低</th><th>昨收</th><th>收盤</th><th>漲跌</th><th>漲幅%</th><th>PE</th><th>市值億</th><th>股本億</th></tr></thead>
-      <tbody>
-        <tr><td class="num">2707</td><td class="name">晶華</td><td><span class="bx bl">上市</span></td><td class="num">162</td><td class="num">166.50</td><td class="num">165.50</td><td class="num">167.00</td><td class="num">166.50</td><td class="num dn">-0.50</td><td class="num dn">-0.30%</td><td class="num">11.45</td><td class="num">212.13</td><td class="num">12.74</td></tr>
-        <tr><td class="num">2748</td><td class="name">雲品</td><td><span class="bx bl">上市</span></td><td class="num">91</td><td class="num">32.05</td><td class="num">31.50</td><td class="num">32.15</td><td class="num">31.90</td><td class="num dn">-0.25</td><td class="num dn">-0.78%</td><td class="num">14.04</td><td class="num">33.74</td><td class="num">10.58</td></tr>
-        <tr><td class="num">2739</td><td class="name">寒舍</td><td><span class="bx bl">上市</span></td><td class="num">251</td><td class="num">30.95</td><td class="num">30.25</td><td class="num">30.55</td><td class="num">30.30</td><td class="num dn">-0.25</td><td class="num dn">-0.82%</td><td class="num">7.77</td><td class="num">27.73</td><td class="num">9.15</td></tr>
-        <tr><td class="num">5704</td><td class="name">老爺知</td><td><span class="bx bo">上櫃</span></td><td class="num">1</td><td class="num">20.30</td><td class="num">20.30</td><td class="num">20.30</td><td class="num">20.30</td><td class="num fl">0.00</td><td class="num fl">0.00%</td><td class="num na">—</td><td class="num">11.95</td><td class="num">5.89</td></tr>
-        <tr><td class="num">2705</td><td class="name">六福</td><td><span class="bx bl">上市</span></td><td class="num">39</td><td class="num">14.50</td><td class="num">14.30</td><td class="num">14.50</td><td class="num">14.45</td><td class="num dn">-0.05</td><td class="num dn">-0.34%</td><td class="num">17.68</td><td class="num">27.64</td><td class="num">19.13</td></tr>
-        <tr><td class="num">2712</td><td class="name">遠雄來</td><td><span class="bx bl">上市</span></td><td class="num">7</td><td class="num">12.20</td><td class="num">11.80</td><td class="num">12.20</td><td class="num">12.20</td><td class="num fl">0.00</td><td class="num fl">0.00%</td><td class="num na">—</td><td class="num">12.81</td><td class="num">10.50</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-
-  <div class="group">
-    <div class="group-head"><span>餐飲業</span><span class="badge">9 檔</span></div>
-    <div class="hint">← 可左右滑動 →</div>
-    <div class="tscroll"><table>
-      <thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>成交張</th><th>最高</th><th>最低</th><th>昨收</th><th>收盤</th><th>漲跌</th><th>漲幅%</th><th>PE</th><th>市值億</th><th>股本億</th></tr></thead>
-      <tbody>
-        <tr><td class="num">7883</td><td class="name">饗賓</td><td><span class="bx be">興櫃</span></td><td class="num">280.83</td><td class="num">285.00</td><td class="num">257.00</td><td class="num">266.16</td><td class="num">270.50</td><td class="num up">+4.34</td><td class="num up">+1.63%</td><td class="num">21.50</td><td class="num">165.00</td><td class="num">6.10</td></tr>
-        <tr><td class="num">2727</td><td class="name">王品</td><td><span class="bx bl">上市</span></td><td class="num">239</td><td class="num">232.50</td><td class="num">229.00</td><td class="num">232.00</td><td class="num">231.00</td><td class="num dn">-1.00</td><td class="num dn">-0.43%</td><td class="num">12.55</td><td class="num">191.59</td><td class="num">8.29</td></tr>
-        <tr><td class="num">2753</td><td class="name">八方雲集</td><td><span class="bx bl">上市</span></td><td class="num">83</td><td class="num">176.00</td><td class="num">174.00</td><td class="num">176.00</td><td class="num">175.50</td><td class="num dn">-0.50</td><td class="num dn">-0.28%</td><td class="num">13.20</td><td class="num">122.81</td><td class="num">7.00</td></tr>
-        <tr><td class="num">2752</td><td class="name">豆府</td><td><span class="bx bo">上櫃</span></td><td class="num">6</td><td class="num">172.50</td><td class="num">172.00</td><td class="num">172.50</td><td class="num">172.00</td><td class="num dn">-0.50</td><td class="num dn">-0.29%</td><td class="num">10.74</td><td class="num">45.91</td><td class="num">2.67</td></tr>
-        <tr><td class="num">1268</td><td class="name">漢來美食</td><td><span class="bx bo">上櫃</span></td><td class="num">9</td><td class="num">169.00</td><td class="num">168.00</td><td class="num">167.50</td><td class="num">168.00</td><td class="num up">+0.50</td><td class="num up">+0.30%</td><td class="num">12.30</td><td class="num">70.94</td><td class="num">4.22</td></tr>
-        <tr><td class="num">2729</td><td class="name">瓦城</td><td><span class="bx bo">上櫃</span></td><td class="num">4</td><td class="num">138.00</td><td class="num">136.50</td><td class="num">138.00</td><td class="num">137.50</td><td class="num dn">-0.50</td><td class="num dn">-0.36%</td><td class="num">33.01</td><td class="num">59.18</td><td class="num">4.30</td></tr>
-        <tr><td class="num">1259</td><td class="name">安心</td><td><span class="bx bo">上櫃</span></td><td class="num">6</td><td class="num">68.40</td><td class="num">67.90</td><td class="num">68.50</td><td class="num">67.90</td><td class="num dn">-0.60</td><td class="num dn">-0.88%</td><td class="num">16.71</td><td class="num">21.99</td><td class="num">3.24</td></tr>
-        <tr><td class="num">2723</td><td class="name">美食-KY</td><td><span class="bx bl">上市</span></td><td class="num">300</td><td class="num">65.70</td><td class="num">63.60</td><td class="num">64.70</td><td class="num">63.60</td><td class="num dn">-1.10</td><td class="num dn">-1.70%</td><td class="num">10.66</td><td class="num">114.48</td><td class="num">18.00</td></tr>
-        <tr><td class="num">2732</td><td class="name">六角</td><td><span class="bx bo">上櫃</span></td><td class="num">48</td><td class="num">59.90</td><td class="num">58.70</td><td class="num">60.20</td><td class="num">59.90</td><td class="num dn">-0.30</td><td class="num dn">-0.50%</td><td class="num">18.08</td><td class="num">27.86</td><td class="num">4.65</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-
-  <div class="group">
-    <div class="group-head"><span>航空業</span><span class="badge">4 檔</span></div>
-    <div class="hint">← 可左右滑動 →</div>
-    <div class="tscroll"><table>
-      <thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>成交張</th><th>最高</th><th>最低</th><th>昨收</th><th>收盤</th><th>漲跌</th><th>漲幅%</th><th>PE</th><th>市值億</th><th>股本億</th></tr></thead>
-      <tbody>
-        <tr><td class="num">6757</td><td class="name">虎航</td><td><span class="bx bl">上市</span></td><td class="num">1,063</td><td class="num">53.40</td><td class="num">52.10</td><td class="num">53.70</td><td class="num">52.20</td><td class="num dn">-1.50</td><td class="num dn">-2.79%</td><td class="num">8.73</td><td class="num">239.87</td><td class="num">45.95</td></tr>
-        <tr><td class="num">2618</td><td class="name">長榮航</td><td><span class="bx bl">上市</span></td><td class="num">33,315</td><td class="num">48.00</td><td class="num">46.70</td><td class="num">47.90</td><td class="num">46.85</td><td class="num dn">-1.05</td><td class="num dn">-2.19%</td><td class="num">9.74</td><td class="num">2,530.11</td><td class="num">540.04</td></tr>
-        <tr><td class="num">2610</td><td class="name">華航</td><td><span class="bx bl">上市</span></td><td class="num">46,931</td><td class="num">22.10</td><td class="num">21.50</td><td class="num">22.10</td><td class="num">21.85</td><td class="num dn">-0.25</td><td class="num dn">-1.13%</td><td class="num">9.25</td><td class="num">1,342.68</td><td class="num">614.50</td></tr>
-        <tr><td class="num">2646</td><td class="name">星宇</td><td><span class="bx bl">上市</span></td><td class="num">2,921</td><td class="num">19.20</td><td class="num">18.80</td><td class="num">19.10</td><td class="num">18.80</td><td class="num dn">-0.30</td><td class="num dn">-1.57%</td><td class="num na">—</td><td class="num">565.64</td><td class="num">300.87</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-
-  <div class="group">
-    <div class="group-head"><span>保險業</span><span class="badge">2 檔</span></div>
-    <div class="hint">← 可左右滑動 →</div>
-    <div class="tscroll"><table>
-      <thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>成交張</th><th>最高</th><th>最低</th><th>昨收</th><th>收盤</th><th>漲跌</th><th>漲幅%</th><th>PE</th><th>市值億</th><th>股本億</th></tr></thead>
-      <tbody>
-        <tr><td class="num">6028</td><td class="name">公勝保經</td><td><span class="bx bo">上櫃</span></td><td class="num">20</td><td class="num">99.80</td><td class="num">99.20</td><td class="num">100.00</td><td class="num">99.20</td><td class="num dn">-0.80</td><td class="num dn">-0.80%</td><td class="num">8.63</td><td class="num">24.80</td><td class="num">2.50</td></tr>
-        <tr><td class="num">5878</td><td class="name">台名</td><td><span class="bx bo">上櫃</span></td><td class="num">9</td><td class="num">32.05</td><td class="num">32.05</td><td class="num">32.05</td><td class="num">32.05</td><td class="num fl">0.00</td><td class="num fl">0.00%</td><td class="num">12.42</td><td class="num">8.02</td><td class="num">2.50</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-
-  <footer>觀光產業看盤日報｜資料來源：Google Sheets StockData / 大盤（TWSE MI_INDEX）｜產出時間：2026-12-02 盤後｜最高/最低/成交張以 Yahoo奇摩股市報價頁交叉校對；饗賓(7883) Sheet 無資料，改採 Yahoo 價格（昨收為 Yahoo 參考價），PE 依前次數值按收盤價換算；Sheet 無資料之 PE 以 Yahoo奇摩股市本益比補上</footer>
-
+<header><h1>觀光產業看盤日報</h1><div class="date">2026/12/03（四）</div></header>
+<div class="kpis"><div class="kpi"><div class="k">觀光餐旅類指數</div><div class="v up">93.84</div><div class="s up">+0.26%</div></div><div class="kpi"><div class="k">發行量加權股價指數</div><div class="v up">42,043.09</div><div class="s up">+1.92%</div></div><div class="kpi"><div class="k">上漲／下跌家數</div><div class="v"><span class="up">907</span> / <span class="dn">111</span></div><div class="s">漲停 47／跌停 1</div></div><div class="kpi"><div class="k">總成交金額</div><div class="v">0.71 兆</div><div class="s">708,846,716,520 元</div></div></div>
+<div class="hl"><h2>TODAY'S HIGHLIGHTS</h2><ul>
+<li>漲幅最大：<b>五福(2745) +2.28%</b>，收 76.40 元（山富 +1.79%、老爺知 +1.72% 次之）。</li>
+<li>成交量最大：華航(2610) 23,892 張，收 21.65 元，跌 0.92%（長榮航 22,690 張、星宇 2,724 張 次之）。</li>
+<li>跌幅最大：<em>六角(2732) -1.67%</em>，收 58.90 元（王品 -1.08%、華航 -0.92% 次之）。</li>
+<li>本益比最低：寒舍（2739）PE 7.71 倍。</li>
+<li>觀光餐旅類指數 93.84，漲 0.26%；大盤 42,043.09，漲 1.92%；觀光類較大盤弱 1.66 個百分點。</li>
+<li>28 檔個股 16 檔上漲、5 檔持平、5 檔下跌、2 檔無成交。</li>
+</ul></div>
+<section><div class="gh"><span>旅行社</span><span class="badge">7 檔</span></div><div class="tw"><table><thead><tr><th class="l">代號</th><th class="l">名稱</th><th class="l">市場</th><th>成交張</th><th>最高</th><th>最低</th><th>昨收</th><th>收盤</th><th>漲跌</th><th>漲幅%</th><th>PE</th><th>市值億</th><th>股本億</th></tr></thead><tbody>
+<tr><td class="c">2731</td><td class="nm">雄獅</td><td class="mk"><span class="bx bl">上市</span></td><td class="n">78</td><td class="n">130.50</td><td class="n">129.00</td><td class="n">129.00</td><td class="n up">130.00</td><td class="n up">+1.00</td><td class="n up">+0.78%</td><td class="n">8.88</td><td class="n">121.26</td><td class="n">9.33</td></tr>
+<tr><td class="c">2745</td><td class="nm">五福</td><td class="mk"><span class="bx bo">上櫃</span></td><td class="n">29</td><td class="n">76.40</td><td class="n">74.80</td><td class="n">74.70</td><td class="n up">76.40</td><td class="n up">+1.70</td><td class="n up">+2.28%</td><td class="n">7.84</td><td class="n">25.83</td><td class="n">3.38</td></tr>
+<tr><td class="c">2743</td><td class="nm">山富</td><td class="mk"><span class="bx bo">上櫃</span></td><td class="n">8</td><td class="n">39.80</td><td class="n">39.40</td><td class="n">39.10</td><td class="n up">39.80</td><td class="n up">+0.70</td><td class="n up">+1.79%</td><td class="n">12.26</td><td class="n">18.63</td><td class="n">4.68</td></tr>
+<tr><td class="c">6961</td><td class="nm">旅天下</td><td class="mk"><span class="bx bo">上櫃</span></td><td class="n">7</td><td class="n">39.60</td><td class="n">39.30</td><td class="n">39.55</td><td class="n up">39.60</td><td class="n up">+0.05</td><td class="n up">+0.13%</td><td class="n">15.51</td><td class="n">10.63</td><td class="n">2.68</td></tr>
+<tr><td class="c">5706</td><td class="nm">鳳凰</td><td class="mk"><span class="bx bl">上市</span></td><td class="n">102</td><td class="n">38.85</td><td class="n">38.55</td><td class="n">38.50</td><td class="n up">38.75</td><td class="n up">+0.25</td><td class="n up">+0.65%</td><td class="n">10.38</td><td class="n">32.46</td><td class="n">8.38</td></tr>
+<tr><td class="c">2719</td><td class="nm">燦星旅</td><td class="mk"><span class="bx bo">上櫃</span></td><td class="n">12</td><td class="n">17.90</td><td class="n">17.50</td><td class="n">17.30</td><td class="n up">17.55</td><td class="n up">+0.25</td><td class="n up">+1.45%</td><td class="n">16.17</td><td class="n">12.19</td><td class="n">6.95</td></tr>
+<tr><td class="c">2734</td><td class="nm">易飛網</td><td class="mk"><span class="bx bo">上櫃</span></td><td class="n">42</td><td class="n">13.45</td><td class="n">13.15</td><td class="n">13.45</td><td class="n fl">13.45</td><td class="n fl">0.00</td><td class="n fl">0.00%</td><td class="n na">—</td><td class="n">7.70</td><td class="n">5.73</td></tr>
+</tbody></table></div></section><section><div class="gh"><span>飯店業</span><span class="badge">6 檔</span></div><div class="tw"><table><thead><tr><th class="l">代號</th><th class="l">名稱</th><th class="l">市場</th><th>成交張</th><th>最高</th><th>最低</th><th>昨收</th><th>收盤</th><th>漲跌</th><th>漲幅%</th><th>PE</th><th>市值億</th><th>股本億</th></tr></thead><tbody>
+<tr><td class="c">2707</td><td class="nm">晶華</td><td class="mk"><span class="bx bl">上市</span></td><td class="n">109</td><td class="n">167.00</td><td class="n">165.50</td><td class="n">166.50</td><td class="n up">167.00</td><td class="n up">+0.50</td><td class="n up">+0.30%</td><td class="n">11.41</td><td class="n">212.76</td><td class="n">12.74</td></tr>
+<tr><td class="c">2748</td><td class="nm">雲品</td><td class="mk"><span class="bx bl">上市</span></td><td class="n">38</td><td class="n">32.30</td><td class="n">31.70</td><td class="n">31.90</td><td class="n up">32.05</td><td class="n up">+0.15</td><td class="n up">+0.47%</td><td class="n">13.93</td><td class="n">33.90</td><td class="n">10.58</td></tr>
+<tr><td class="c">2739</td><td class="nm">寒舍</td><td class="mk"><span class="bx bl">上市</span></td><td class="n">33</td><td class="n">30.70</td><td class="n">30.40</td><td class="n">30.30</td><td class="n up">30.70</td><td class="n up">+0.40</td><td class="n up">+1.32%</td><td class="n">7.71</td><td class="n">28.10</td><td class="n">9.15</td></tr>
+<tr><td class="c">5704</td><td class="nm">老爺知</td><td class="mk"><span class="bx bo">上櫃</span></td><td class="n">15</td><td class="n">20.75</td><td class="n">20.30</td><td class="n">20.30</td><td class="n up">20.65</td><td class="n up">+0.35</td><td class="n up">+1.72%</td><td class="n na">—</td><td class="n">12.15</td><td class="n">5.89</td></tr>
+<tr><td class="c">2705</td><td class="nm">六福</td><td class="mk"><span class="bx bl">上市</span></td><td class="n">59</td><td class="n">14.45</td><td class="n">14.25</td><td class="n">14.45</td><td class="n fl">14.45</td><td class="n fl">0.00</td><td class="n fl">0.00%</td><td class="n">17.62</td><td class="n">27.64</td><td class="n">19.13</td></tr>
+<tr><td class="c">2712</td><td class="nm">遠雄來</td><td class="mk"><span class="bx bl">上市</span></td><td class="n">2</td><td class="n">12.35</td><td class="n">12.35</td><td class="n">12.20</td><td class="n up">12.35</td><td class="n up">+0.15</td><td class="n up">+1.23%</td><td class="n na">—</td><td class="n">12.97</td><td class="n">10.50</td></tr>
+</tbody></table></div></section><section><div class="gh"><span>餐飲業</span><span class="badge">9 檔</span></div><div class="tw"><table><thead><tr><th class="l">代號</th><th class="l">名稱</th><th class="l">市場</th><th>成交張</th><th>最高</th><th>最低</th><th>昨收</th><th>收盤</th><th>漲跌</th><th>漲幅%</th><th>PE</th><th>市值億</th><th>股本億</th></tr></thead><tbody>
+<tr><td class="c">7883</td><td class="nm">饗賓</td><td class="mk"><span class="bx be">興櫃</span></td><td class="n">45</td><td class="n">282.00</td><td class="n">260.00</td><td class="n">267.60</td><td class="n up">270.50</td><td class="n up">+2.90</td><td class="n up">+1.08%</td><td class="n">21.50</td><td class="n">164.89</td><td class="n">6.10</td></tr>
+<tr><td class="c">2727</td><td class="nm">王品</td><td class="mk"><span class="bx bl">上市</span></td><td class="n">156</td><td class="n">230.50</td><td class="n">228.00</td><td class="n">231.00</td><td class="n dn">228.50</td><td class="n dn">-2.50</td><td class="n dn">-1.08%</td><td class="n">12.50</td><td class="n">189.52</td><td class="n">8.29</td></tr>
+<tr><td class="c">2753</td><td class="nm">八方雲集</td><td class="mk"><span class="bx bl">上市</span></td><td class="n">48</td><td class="n">176.00</td><td class="n">174.50</td><td class="n">175.50</td><td class="n fl">175.50</td><td class="n fl">0.00</td><td class="n fl">0.00%</td><td class="n">13.17</td><td class="n">122.81</td><td class="n">7.00</td></tr>
+<tr><td class="c">1268</td><td class="nm">漢來美食</td><td class="mk"><span class="bx bo">上櫃</span></td><td class="n">34</td><td class="n">168.00</td><td class="n">166.00</td><td class="n">168.00</td><td class="n fl">168.00</td><td class="n fl">0.00</td><td class="n fl">0.00%</td><td class="n">12.33</td><td class="n">70.94</td><td class="n">4.22</td></tr>
+<tr><td class="c">2729</td><td class="nm">瓦城</td><td class="mk"><span class="bx bo">上櫃</span></td><td class="n">23</td><td class="n">139.50</td><td class="n">136.00</td><td class="n">137.50</td><td class="n up">138.00</td><td class="n up">+0.50</td><td class="n up">+0.36%</td><td class="n">32.89</td><td class="n">59.40</td><td class="n">4.30</td></tr>
+<tr><td class="c">2723</td><td class="nm">美食-KY</td><td class="mk"><span class="bx bl">上市</span></td><td class="n">208</td><td class="n">64.70</td><td class="n">63.60</td><td class="n">63.60</td><td class="n up">63.80</td><td class="n up">+0.20</td><td class="n up">+0.31%</td><td class="n">10.48</td><td class="n">114.84</td><td class="n">18.00</td></tr>
+<tr><td class="c">2732</td><td class="nm">六角</td><td class="mk"><span class="bx bo">上櫃</span></td><td class="n">9</td><td class="n">59.00</td><td class="n">58.80</td><td class="n">59.90</td><td class="n dn">58.90</td><td class="n dn">-1.00</td><td class="n dn">-1.67%</td><td class="n">17.99</td><td class="n">27.40</td><td class="n">4.65</td></tr>
+<tr><td class="c">2752</td><td class="nm">豆府</td><td class="mk"><span class="bx bo">上櫃</span></td><td class="n">0</td><td class="n na">—</td><td class="n na">—</td><td class="n">172.00</td><td class="n na">—</td><td class="n na">—</td><td class="n na">—</td><td class="n">10.71</td><td class="n na">—</td><td class="n">2.67</td></tr>
+<tr><td class="c">1259</td><td class="nm">安心</td><td class="mk"><span class="bx bo">上櫃</span></td><td class="n">0</td><td class="n na">—</td><td class="n na">—</td><td class="n">67.90</td><td class="n na">—</td><td class="n na">—</td><td class="n na">—</td><td class="n">16.56</td><td class="n na">—</td><td class="n">3.24</td></tr>
+</tbody></table></div></section><section><div class="gh"><span>航空業</span><span class="badge">4 檔</span></div><div class="tw"><table><thead><tr><th class="l">代號</th><th class="l">名稱</th><th class="l">市場</th><th>成交張</th><th>最高</th><th>最低</th><th>昨收</th><th>收盤</th><th>漲跌</th><th>漲幅%</th><th>PE</th><th>市值億</th><th>股本億</th></tr></thead><tbody>
+<tr><td class="c">6757</td><td class="nm">虎航</td><td class="mk"><span class="bx bl">上市</span></td><td class="n">453</td><td class="n">52.40</td><td class="n">51.60</td><td class="n">52.20</td><td class="n dn">52.10</td><td class="n dn">-0.10</td><td class="n dn">-0.19%</td><td class="n">8.49</td><td class="n">239.42</td><td class="n">45.95</td></tr>
+<tr><td class="c">2618</td><td class="nm">長榮航</td><td class="mk"><span class="bx bl">上市</span></td><td class="n">22,690</td><td class="n">47.00</td><td class="n">46.05</td><td class="n">46.85</td><td class="n dn">46.75</td><td class="n dn">-0.10</td><td class="n dn">-0.21%</td><td class="n">9.52</td><td class="n">2,524.71</td><td class="n">540.04</td></tr>
+<tr><td class="c">2610</td><td class="nm">華航</td><td class="mk"><span class="bx bl">上市</span></td><td class="n">23,892</td><td class="n">21.85</td><td class="n">21.35</td><td class="n">21.85</td><td class="n dn">21.65</td><td class="n dn">-0.20</td><td class="n dn">-0.92%</td><td class="n">9.14</td><td class="n">1,330.39</td><td class="n">614.50</td></tr>
+<tr><td class="c">2646</td><td class="nm">星宇</td><td class="mk"><span class="bx bl">上市</span></td><td class="n">2,724</td><td class="n">18.90</td><td class="n">18.65</td><td class="n">18.80</td><td class="n up">18.85</td><td class="n up">+0.05</td><td class="n up">+0.27%</td><td class="n na">—</td><td class="n">567.15</td><td class="n">300.87</td></tr>
+</tbody></table></div></section><section><div class="gh"><span>保險業</span><span class="badge">2 檔</span></div><div class="tw"><table><thead><tr><th class="l">代號</th><th class="l">名稱</th><th class="l">市場</th><th>成交張</th><th>最高</th><th>最低</th><th>昨收</th><th>收盤</th><th>漲跌</th><th>漲幅%</th><th>PE</th><th>市值億</th><th>股本億</th></tr></thead><tbody>
+<tr><td class="c">6028</td><td class="nm">公勝保經</td><td class="mk"><span class="bx bo">上櫃</span></td><td class="n">4</td><td class="n">100.00</td><td class="n">99.10</td><td class="n">99.20</td><td class="n up">99.90</td><td class="n up">+0.70</td><td class="n up">+0.71%</td><td class="n">8.56</td><td class="n">24.98</td><td class="n">2.50</td></tr>
+<tr><td class="c">5878</td><td class="nm">台名</td><td class="mk"><span class="bx bo">上櫃</span></td><td class="n">6</td><td class="n">32.05</td><td class="n">32.00</td><td class="n">32.05</td><td class="n fl">32.05</td><td class="n fl">0.00</td><td class="n fl">0.00%</td><td class="n">12.42</td><td class="n">8.02</td><td class="n">2.50</td></tr>
+</tbody></table></div></section>
+<footer>資料來源：Google Sheets StockData／大盤（TWSE MI_INDEX）｜最高/最低/成交張以 Yahoo奇摩股市報價頁交叉校對</footer>
 </div>
-<script>document.getElementById("tg").addEventListener("click",function(){var f=document.body.classList.toggle("full");this.textContent=f?"收合為精簡欄位":"顯示完整欄位（最高／最低／昨收／市場／股本）";});</script>
 </body>
 </html>
